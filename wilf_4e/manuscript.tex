@@ -1,0 +1,520 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Ap}{\operatorname{Ap}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\uvec}{\mathbf{e}}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+
+\title{Wilf's conjecture for \(m\le4e\)\\and a quadratic bound on counterexamples}
+\author{Jason Collier}
+\date{10 December 2026}
+\hypersetup{pdftitle={Wilf's conjecture for m <= 4e and a quadratic bound on counterexamples},
+  pdfauthor={Jason Collier}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let \(m\) and \(e\) denote the multiplicity and embedding dimension
+of a numerical semigroup. We prove that every counterexample to
+Wilf's conjecture satisfies \(25m>8e^2+5e\). The proof counts the
+nontrivial splits of canonical Ap\'ery words and bounds the resulting
+graph by a half-integral vertex cover. In the range \(m\le4e\), the
+quadratic inequality reduces the cases beyond multiplicity \(24\) to
+\(31\) dimension pairs. Two independent implementations exclude them
+by exact checks of conductor residues and parent levels. This proves
+Wilf's conjecture for \(m\le4e\) at every conductor.
+\end{abstract}
+
+\section{Introduction}
+
+For a numerical semigroup \(S\ne\N=\{0,1,\ldots\}\), let \(m\) be its
+least positive element, \(e\) the number of minimal generators, and
+\(c\) its conductor. Write \(n=|S\cap[0,c)|\). Wilf's conjecture
+asserts that \(W=en-c\ge0\) for every \(S\) \cite{Wilf}. The semigroup
+\(\N\) satisfies the inequality with \(c=n=0\).
+
+Eliahou proved Wilf's conjecture for \(c\le3m\) \cite{Macaulay}
+and for \(m\le3e\) \cite{Graph}. He also proved it for \(m\le4e\)
+under the hypothesis \(m\mid c\) \cite{Divsets}. Recent criteria of
+Chatterjee, Mandal and Mohan use initial Ap\'ery quotients or
+conditions on the generators \cite{CMM}. Here the edges of a graph
+encode splits of canonical Ap\'ery words. Counting those splits
+bounds the number of incidences in the downset of words, and the
+number of elements below the conductor bounds the cover weight.
+
+\begin{theorem}[Quadratic bound]\label{thm:quadratic}
+If \(S\) violates Wilf's conjecture, then \(25m>8e^2+5e\).
+\end{theorem}
+
+\begin{theorem}[Computer-assisted]\label{thm:four}
+Every numerical semigroup with \(m\le4e\) satisfies Wilf's conjecture.
+\end{theorem}
+
+Theorem~\ref{thm:quadratic} uses no enumeration and applies at
+every ratio \(m/e\). In particular, for any fixed \(R\), a
+counterexample with \(m/e\le R\) must have \(e<(25R-5)/8\).
+Theorem~\ref{thm:four} uses the preprint
+verification through multiplicity \(24\) \cite{Collier24} and the
+finite check described below. The check starts with unrestricted
+depth \(q=\lceil c/m\rceil\), excludes every \(q\ge15\), and explicitly
+checks the smaller depths.
+
+\section{Ap\'ery words and their split graph}
+
+Write \(S=\langle m,g_1,\ldots,g_d\rangle\) minimally, with \(d=e-1\).
+For each residue modulo \(m\), choose the least element of \(S\) in
+that residue and its lexicographically least factorization over
+\(g_1,\ldots,g_d\). These least elements form the Ap\'ery set
+\(\Ap(S,m)\). Their factorizations omit \(m\), since subtracting \(m\)
+would otherwise give a smaller element in the same residue.
+Let \(B\subseteq\N^d\) be the chosen exponent vectors and let
+\(w(x)=\sum_i x_i g_i\) for \(x\in B\).
+
+The set \(B\) is a downset. For \(y\le x\in B\) coordinatewise,
+\(w(y)-m\notin S\), since adding \(w(x-y)\) would otherwise give
+\(w(x)-m\in S\). A lexicographically smaller factorization of
+\(w(y)\) would give one of \(w(x)\) by adding \(x-y\). Thus \(y\in B\).
+Minimality of the generators puts all unit vectors \(\uvec_i\)
+in \(B\), and \(0\in B\). The map \(x\mapsto w(x)\bmod m\)
+is bijective. Of the \(m\) words in \(B\), exactly \(H=m-e\)
+have total degree at least two.
+
+Call direction \(i\) open at \(x\in B\) if \(x+\uvec_i\in B\),
+and call \(x\) a parent if it has an open direction. Let \(t\) be
+the number of nonzero parents and \(I\) the total number of open
+incidences. Join two nonzero parents \(x,y\) when \(x+y\in B\),
+including a loop if \(x=y\). Let \(A\) count edges, with each
+loop counted once.
+
+\begin{lemma}[Split count]\label{lem:splits}
+The graph satisfies \(H\le A\) and \(2I\le2d+3H+A\).
+\end{lemma}
+
+\begin{proof}
+Every unordered split of a word \(u\) of degree at least two into
+two nonzero subwords gives an edge. Both summands are parents
+because each extends by a letter of the other. Each edge has a
+unique sum. A word of support size \(s\ge2\) gives at least
+\(2^{s-1}-1\ge2s-3\) splits by partitioning its support into
+two nonempty parts, keeping all copies of each letter together.
+A pure power of degree at least two gives at least one split,
+which also bounds \(2s-3\). Thus there is at least one edge per
+word, and \(A\ge\sum_{u:\,|u|\ge2}(2|\supp u|-3)\).
+Assigning each open incidence to its upper word and the coordinate
+removed gives \(I=\sum_{u\in B}|\supp u|\). The units contribute
+\(d\) to this sum.
+\end{proof}
+
+\subsection{Levels and boundary contributions}
+
+Put
+\[
+\begin{gathered}
+q=\left\lceil c/m\right\rceil,\qquad
+\rho=qm-c,\qquad M=(c+m-1)/m,\\
+z_x=M-w(x)/m,\qquad \ell_x=\fl{z_x},\qquad f_x=z_x-\ell_x.
+\end{gathered}
+\]
+Here \(0\le\rho\le m-2\), since \(c-1\notin S\) and every
+nonnegative multiple of \(m\) is in \(S\).
+The maximum of \(\Ap(S,m)\) is \(c+m-1\), so \(z_x\ge0\).
+The progression \(w(x)+m\N\) contributes exactly \(\ell_x\)
+elements below \(c\). The \(f_x\) permute the fractions
+\(0,1/m,\ldots,(m-1)/m\). In particular,
+\[
+\ell_0=q,\qquad f_0=1-(\rho+1)/m,\qquad
+n=\sum_{x\in B}\ell_x,\qquad \sum_{x\in B}f_x=(m-1)/2 .
+\]
+An open successor differs in value by more than \(m\), so
+\(\ell_x\ge1\) at every parent. If \(x\ne0\), then \(w(x)>m\),
+which gives \(\ell_x\le q-1\).
+
+\begin{lemma}[Boundary estimate]\label{lem:boundary}
+Let \(\mu_i(x)=(x_i+1)\one_{\{i\text{ is closed at }x\}}\) and
+\(C=\sum_{x,i}\mu_i(x)\ell_x\). Then
+\begin{equation}\label{eq:boundary}
+d(t+1)\le C+I,\qquad C\le W-\frac{m-1}{2}+I-\frac{d\rho+I}{m}.
+\end{equation}
+If \(W<0\), then \(d(t+1)\le2I-(m+1)/2\).
+\end{lemma}
+
+\begin{proof}
+Each of the \(t+1\) parents contributes at least one unit to \(C\)
+per closed direction and one incidence to \(I\) per open direction.
+A coordinate fibre in direction \(i\) has coordinates \(0,\ldots,k\)
+for some \(k\). Along the fibre \(z_x\) decreases by \(g_i/m\)
+per step. Summing \(z_x-x_i g_i/m\) along the fibre gives \(k+1\)
+times the endpoint value of \(z_x\). Hence
+\[
+\begin{aligned}
+ \sum_{x,i}\mu_i(x)z_x
+  &= \sum_{x,i}(z_x-x_i g_i/m) \\
+  &= e\sum_x z_x-mM = W+(e-2)(m-1)/2 .
+\end{aligned}
+\]
+On closed directions \(\mu_i(x)\ge1\). Subtracting
+\(\sum_{x,i}\mu_i(x)f_x\) bounds \(C\) above by
+\(W-(m-1)/2+\sum_{(x,i)\,\mathrm{open}} f_x\).
+The \(d\) open directions at \(0\) each have fractional part
+\(1-(\rho+1)/m\). The other \(I-d\) contribute at most \(1-1/m\)
+each. This gives \eqref{eq:boundary}. For \(W<0\), use \(W\le-1\)
+and drop the nonnegative correction.
+\end{proof}
+
+\subsection{Half-integral covers}
+
+On an edge \(x,y\), one has \(z_x+z_y=M+z_{x+y}\), which implies
+\(\ell_x+\ell_y\ge q-1\), since \(f_x+f_y<2\).
+Henceforth suppose \(W<0\). Eliahou's theorems give \(m>3e\)
+and \(q\ge4\). Write \(u=m/e-1>2\), so \(H=eu\).
+A fractional vertex cover assigns nonnegative weights whose sum
+over the endpoints of each edge is at least one, counting both
+endpoints of a loop. Let \(v\) be the minimum cover weight over
+assignments with entries in \(\{0,\tfrac12,1\}\).
+
+\begin{lemma}[Cover bounds]\label{lem:cover}
+The weight \(v\) satisfies
+\begin{equation}\label{eq:coverweight}
+v<\frac{uq-t}{q-3}=u+\frac{3u-t}{q-3},\qquad A\le(t+1)v .
+\end{equation}
+A half-integral cover with \(a\) entries equal to one and \(b\)
+equal to one half permits at most
+\begin{equation}\label{eq:permitted}
+J=at-\binom{a}{2}+\binom{b+1}{2}
+\end{equation}
+edges including loops.
+\end{lemma}
+
+\begin{proof}
+Any fractional cover can be rounded to a half-integral one of
+no greater weight. Cap the entries at one, which preserves the
+cover constraints. Choose \(\theta\) uniformly on \((0,1/2)\).
+Round entries below \(\theta\) to zero, above \(1-\theta\) to one,
+and all others to one half. An edge with a zero endpoint has a
+unit endpoint after rounding, and every other edge stays covered.
+Each rounded entry has expected value equal to its capped weight.
+
+Apply this rounding to \((\ell_x-1)/(q-3)\), a fractional cover
+by the level sum inequality. Its total is at most
+\((n-q-t)/(q-3)<(uq-t)/(q-3)\), since \(n<c/e\le q(u+1)\).
+Summing the edge constraints counts each vertex at most \(t+1\)
+times. Finally each permitted edge either meets one of the \(a\)
+unit-weight vertices or has both endpoints among the \(b\)
+half-weight vertices. Counting these pairs with repetition
+gives \eqref{eq:permitted}.
+\end{proof}
+
+\section{The quadratic restriction}
+
+\begin{proof}[Proof of Theorem~\ref{thm:quadratic}]
+It suffices to show \(e<25u/8+5/2\), since \(u=m/e-1\).
+
+First suppose \(t<3u\). If \(q=4\), every edge meets a vertex of
+level at least two. Let \(a>0\) count these vertices. The levels
+sum to at least \(t+a\), giving \(t+a\le n-q<4u\).
+Counting pairs which meet these vertices gives
+\[
+eu\le A\le at-\frac{a(a-1)}{2}
+<a(4u+1/2)-\frac{3a^2}{2}\le\frac{(4u+1/2)^2}{6}.
+\]
+Dividing by \(u>2\) gives \(e<25u/8+5/4\).
+If \(q\ge5\), then \eqref{eq:coverweight} gives \(v<(5u-t)/2\).
+For \(t<5u/2\) use \(A\le t(t+1)/2\). For \(t\ge5u/2\)
+use \(A<(5u-t)(t+1)/2\), whose right hand side decreases on
+that range. Evaluating both at \(t=5u/2\) gives
+\(A<25u^2/8+5u/4\). Hence \(e<25u/8+5/4\) again.
+
+Now suppose \(t\ge3u\), when \eqref{eq:coverweight} gives \(v<u\).
+Substitute \(b=2(v-a)\) in \eqref{eq:permitted}. The resulting
+quadratic is convex in \(a\), so the larger of the endpoint values
+on \(0\le a\le v\) bounds it above. Those values are
+\[
+2v^2+v,\qquad v(t+1/2)-v^2/2.
+\]
+The second is at least the first because \(t\ge3u>(5v+1)/2\).
+It is increasing in \(v\) on \([0,u]\). Thus, for \(T=t+1\),
+\[
+eu\le A<uT-\frac{u(u+1)}2,\qquad T>e+\frac{u+1}{2}.
+\]
+Combining Lemmas~\ref{lem:splits} and \ref{lem:boundary} gives
+\[
+(d-u)T<2d-\frac{m+1}{2}+3eu-\frac{u(u+1)}2.
+\]
+If \(d\le u\), then \(e\le u+1\) suffices. Otherwise \(d-u>0\),
+so substitute \(T>e+(u+1)/2\) and use \(d=e-1,\ m=e(u+1)\).
+This yields \(2e^2<6eu+4e+u-4\). Since \(e>u+1\), it follows
+that \(e<3u+5/2<25u/8+5/2\).
+\end{proof}
+
+\section{Conductor residues in the four-times range}
+
+Suppose in addition that \(m\le4e\).
+Theorem~\ref{thm:quadratic} gives \(8e^2+5e<25m\le100e\), so
+\(e\le11\) and \(m\le44\). We next derive conditions that retain
+the complete dependence on \(\rho=qm-c\).
+
+\begin{lemma}[Support bound]\label{lem:support}
+Every word of \(B\) has support size at most three.
+\end{lemma}
+
+\begin{proof}
+For \(x\ne0\), put \(V=\prod_i(x_i+1)\) and \(w=w(x)\).
+All \(V\) subwords belong to \(B\) and have distinct residues.
+A proper subword \(y\) has value \(w(y)<c\), since removing a
+letter subtracts more than \(m\) and \(w\le c+m-1\).
+The progression of \(y\) contributes \(\lceil(c-w(y))/m\rceil\)
+elements below \(c\). Complementary subwords have values that sum
+to \(w\), so the sum of all \(V\) values is \(Vw/2\).
+Counting the contributions from the proper subwords gives
+\[
+mn\ge (V-1)c-(V/2-1)w\ge V(c-m+1)/2+m-1 .
+\]
+Since \(en<c\) and \(c>3m\), this implies \(V<3m/e\le12\).
+Support size at least four would give \(V\ge16\).
+\end{proof}
+
+Call a pair of parents with level sum \(q-1\) weak and a pair
+with level sum at least \(q\) strong. Every edge is one of
+these two kinds. For a weak edge \(x,y\), the identity for
+\(z_{x+y}\) gives
+\[
+f_x+f_y\ge1+f_0,\qquad 0\le m z_{x+y}\le\rho-1 .
+\]
+Indeed \(z_{x+y}=f_x+f_y-1-f_0\), and each \(f_x\le1-1/m\).
+It follows also that \(f_x,f_y>f_0\). There are only \(\rho\)
+such fractional parts, and the values \(m z_x\) are distinct
+integers. Thus the weak edges can represent at most \(\rho\)
+distinct sums.
+
+\subsection{Cover bounds at every depth}
+
+In addition to the first fractional cover of Lemma~\ref{lem:cover},
+we can use the cover with entries
+\[
+\frac{\ell_x-1+\tfrac12\one_{\{f_x>f_0\}}}{q-2}.
+\]
+A strong edge has level sum at least \(q\), and a weak edge
+receives a half-unit correction at both endpoints.
+Take a minimum half-integral cover, with \(a\) unit entries,
+\(b\) half entries, and \(p=e(2a+b)\). Its weight is bounded
+above by the total of each fractional cover. Use
+\(en\le qm-\rho-1\), the budget \(n-q\) for the sum of the
+nonzero parent levels, and at most \(\min(t,\rho)\) corrections
+in the second fractional cover. Clearing denominators gives
+\begin{equation}\label{eq:depth}
+(p-2H)q\le\min\bigl(3p-2(\rho+1+et),\
+  2p-2(\rho+1+et)+e\min(t,\rho)\bigr).
+\end{equation}
+
+\subsection{Incidence bounds from an allowed graph}
+
+Let an allowed graph on the \(t\) nonzero parents contain every
+actual edge. Write \(J\) for its edge count and \(D_i\) for the
+degree at vertex \(i\), with loops counted once. Necessarily
+\(J\ge H\). If \(D_{(1)}\ge\cdots\ge D_{(t)}\) are the degrees in
+decreasing order, define
+\begin{equation}\label{eq:incidence}
+I_*=\min\left(d+3H,\ d+2H+\fl{(J-H)/2},\
+  d+\sum_{i=1}^{\min(d,t)}D_{(i)}\right).
+\end{equation}
+Then \(I\le I_*\). The first bound follows from
+Lemma~\ref{lem:support}, and the second from
+Lemma~\ref{lem:splits}. For the last, each open incidence
+away from \(0\) gives an edge from a nonzero parent \(x\)
+to the unit vector \(\uvec_i\) of its direction. Thus the degrees
+of the unit vertices account for these incidences. One edge can
+contribute to two incidences if its distinct endpoints are both
+units. There are at most \(d\) unit vertices. For a fixed nonzero
+parent, distinct open directions give distinct neighbors, so
+there are at most \(\min(d,D_i)\) such directions. It follows that
+\begin{equation}\label{eq:chargelower}
+ C\ge C_*=\sum_{i=1}^t\ell_i\bigl(d-\min(d,D_i)\bigr).
+\end{equation}
+
+If \(J=H\), the actual graph equals the allowed graph and all edges
+have distinct sum residues. In this case we use two additional
+restrictions. If \(k\) vertices form a clique with all loops, their
+\(k(k-1)\) ordered differences of distinct residues are nonzero
+and distinct modulo \(m\). Indeed an equality of differences
+would give an equality of allowed pair sums modulo \(m\), forcing
+equality of the unordered pairs and hence of the ordered
+differences' endpoints. Thus \(k(k-1)\le m-1\).
+Also at most \(d\) graph vertices can have degree at least two.
+To see this, every word of total degree at least two now has
+exactly one unordered split. A word of total degree \(h\ge4\)
+has splits with degrees \(1,h-1\) and \(2,h-2\).
+A mixed cubic also has two splits, by choosing different letters
+to remove. A nonzero parent of total degree at least two therefore
+extends to a pure cube. It has to be a pure square and can only
+have its own letter as a neighbor. Thus every vertex of graph
+degree at least two is a unit word.
+
+\section{Excluding the remaining pairs}
+
+The verification through multiplicity \(24\) \cite{Collier24},
+the theorem for \(m\le3e\) \cite{Graph}, and
+Theorem~\ref{thm:quadratic} leave the \(31\) pairs of
+Table~\ref{tab:pairs}. Both programs generate them by testing
+\(25\le m\le44,\ 3e<m\le4e,\ 25m>8e^2+5e\).
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{rrr}
+\toprule
+\(e\) & Multiplicities \(m\) & Number of pairs\\
+\midrule
+7 & \(25\)--\(28\) & 4\\
+8 & \(25\)--\(32\) & 8\\
+9 & \(28\)--\(36\) & 9\\
+10 & \(35\)--\(40\) & 6\\
+11 & \(41\)--\(44\) & 4\\
+\midrule
+ & Total & 31\\
+\bottomrule
+\end{tabular}
+\caption{Pairs to check beyond multiplicity \(24\).}
+\label{tab:pairs}
+\end{table}
+
+\subsection{The cover-first check}
+
+The coarse bound in Lemma~\ref{lem:boundary} and the support
+bound give
+\(1\le t\le\fl{(4(d+3H)-m-1)/(2d)}-1\). For each pair and
+each such \(t\), enumerate \(a,b\ge0\) with \(a+b\le t\).
+The cover permits the graph of \eqref{eq:permitted}, with
+degrees \(t\) at the \(a\) unit-weight vertices, \(a+b\)
+at the \(b\) half-weight vertices, and \(a\) elsewhere.
+Discard \(J<H\). At \(J=H\) apply the two restrictions above,
+using that the \(a+b\) positive-weight vertices form a clique
+with loops.
+
+For \(\rho=0,\ldots,m-2\), combine \eqref{eq:boundary} with
+\(W\le-1\) and substitute \(I_*\). The upper bound for \(C+I\)
+increases in \(I\), so a necessary condition is
+\begin{equation}\label{eq:precheck}
+2md(t+1)\le4m I_*-m(m+1)-2(d\rho+I_*).
+\end{equation}
+If it holds, determine the range of integers \(q\ge4\)
+satisfying \eqref{eq:depth}. A positive coefficient \(p-2H\)
+gives a finite upper bound. A zero coefficient gives all depths
+or none, and a negative coefficient gives a lower bound.
+The program checks each case with integer arithmetic and verifies
+that every nonempty range has a finite upper bound. There are
+\(142\) distinct surviving tuples \((m,e,\rho,t,q)\), all with
+\(q\le14\).
+
+\subsection{The parent-level check}
+
+For each surviving tuple put \(c=qm-\rho\),
+\(n_*=\fl{(c-1)/e}\), and \(W_*=en_*-c\).
+Enumerate nonincreasing lists \(\ell_1,\ldots,\ell_t\) in
+\([1,q-1]\) with sum at most \(n_*-q\), since a counterexample
+would have \(n\le n_*\). Sorting levels preserves the necessary
+conditions. Form the allowed graph on the indices by allowing
+every pair with level sum at least \(q-1\), including loops.
+If \(J_{\rm s}\) and \(J_{\rm w}\) count the strong and weak
+pairs, then \(J_{\rm s}+\min(J_{\rm w},\rho)\ge H\) is necessary.
+In fact the actual graph represents \(H\) distinct sums, and
+weak pairs account for at most \(\rho\) of them.
+For each list passing this test, compute \(I_*,C_*\) from
+\eqref{eq:incidence} and \eqref{eq:chargelower} using the graph
+allowed by the level sums. By \eqref{eq:boundary}, a counterexample
+must satisfy
+\begin{equation}\label{eq:finalcheck}
+2m C_*\le2m(W_*+I_*)-m(m-1)-2(d\rho+I_*).
+\end{equation}
+The Python program \texttt{residue.py} checks \(55{,}887\) lists.
+Every list fails at least one of the necessary conditions.
+
+\subsection{An independent enumeration}
+
+The C++ program \texttt{depth\_audit.cpp} enumerates the level
+lists directly for \(4\le q\le14\), before fixing \(\rho\).
+It uses the budget \(\fl{(qm-1)/e}-q\), since \(\rho\ge0\).
+A list with total level \(L\) can only admit residues in the interval
+\[
+\max(0,H-J_{\rm s})\le\rho
+   \le\min(m-2,qm-e(q+L)-1).
+\]
+The program discards \(J_{\rm s}+J_{\rm w}<H\).
+When \(J_{\rm s}+J_{\rm w}=H\), it applies the two restrictions
+for equality using the allowed graph, in which all vertices with
+\(2\ell_i\ge q-1\) form a clique with loops.
+It tests \eqref{eq:finalcheck} at each remaining residue.
+All \(6{,}801{,}549\) level lists are excluded.
+
+For \(q\ge15\), it independently enumerates the cover graphs
+and tests \eqref{eq:precheck}. The differences between the
+left-hand side of \eqref{eq:depth} and each of its right-hand terms
+have common slope \(p-2H\) in \(q\). For nonnegative slope,
+\(q=15\) gives the smallest two differences over \(q\ge15\).
+For negative slope both inequalities eventually hold.
+The program checks both possibilities and finds zero cases
+passing these tests at any depth \(q\ge15\).
+
+\begin{proof}[Proof of Theorem~\ref{thm:four}]
+A counterexample in the stated range would occur at a pair in
+Table~\ref{tab:pairs} and have a depth and list satisfying the
+necessary conditions above. Each of the two enumerations
+excludes every such possibility.
+\end{proof}
+
+\paragraph{Reproducibility.}
+Both programs are supplied with the manuscript. They use integer
+arithmetic and generate the domain of the check from the same
+multiplicity and embedding-dimension inequalities. The published
+supplement for \cite{Collier24} supplies the separate multiplicity
+census used at the small end. The
+\href{https://github.com/JC8267/wilf-multiplicity-23/tree/main/wilf_4e}{companion repository}
+also hosts the source and verification programs.
+
+\paragraph{Computer and AI assistance.}
+The proof of Theorem~\ref{thm:four} uses finite computer checks.
+AI tools also assisted with mathematical exploration, proof
+development, code preparation, and manuscript drafting and review.
+The author is responsible for the work.
+
+\begin{thebibliography}{9}
+\bibitem{Wilf}
+H. S. Wilf, A circle-of-lights algorithm for the money-changing
+problem, \emph{Amer. Math. Monthly} \textbf{85} (1978), 562--565.
+
+\bibitem{Macaulay}
+S. Eliahou, Wilf's conjecture and Macaulay's theorem,
+\emph{J. Eur. Math. Soc.} \textbf{20} (2018), 2105--2129.
+\href{https://doi.org/10.4171/JEMS/807}{doi:10.4171/JEMS/807}.
+
+\bibitem{Graph}
+S. Eliahou, A graph-theoretic approach to Wilf's conjecture,
+\emph{Electron. J. Combin.} \textbf{27} (2020), Paper 2.15.
+\href{https://doi.org/10.37236/9106}{doi:10.37236/9106}.
+
+\bibitem{Divsets}
+S. Eliahou, Divsets, numerical semigroups and Wilf's conjecture,
+\emph{Comm. Algebra} \textbf{53} (2025), 2025--2048.
+\href{https://doi.org/10.1080/00927872.2024.2428807}{doi:10.1080/00927872.2024.2428807}.
+
+\bibitem{CMM}
+T. Chatterjee, S. Mandal, and Mohan, Wilf's conjecture revisited:
+Ap\'ery-set criteria and further sufficient conditions, preprint, 2026.
+\href{https://arxiv.org/abs/2612.02495}{arXiv:2612.02495}.
+
+\bibitem{Collier24}
+J. Collier, A path certificate for Wilf's conjecture and verification
+up to multiplicity 24, version 2, Zenodo, 2026.
+\href{https://doi.org/10.5281/zenodo.25055996}{doi:10.5281/zenodo.25055996}.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,22 @@
+Wilf four-times preprint verification
+10 December 2026
+Ubuntu 24.04.3 LTS under WSL
+Python 3.12.3, GCC 13.3.0
+
+$ python3 -B residue.py
+{
+  "dimension_pairs": 31,
+  "saturated_graph_exclusions": 160,
+  "depth_profiles": 142,
+  "max_depth": 14,
+  "level_profiles": 55887
+}
+Exit status 0
+
+$ c++ -std=c++17 -O3 -Wall -Wextra -pedantic depth_audit.cpp -o /tmp/wilf-4e-zenodo-audit
+$ /tmp/wilf-4e-zenodo-audit
+dimension pairs 31
+height vectors 6801549
+finite survivors 0
+large-depth survivors 0
+Exit status 0
