@@ -110,9 +110,9 @@ void check_large_depths(int m, int e, int t) {
 
 int main() {
   int pairs = 0;
-  for (int m = 25; m <= 44; ++m)
+  for (int m = 25; m <= 40; ++m)
     for (int e = (m + 3) / 4; 3 * e < m; ++e) {
-      if (25 * m <= 8 * e * e + 5 * e)
+      if (25 * m <= 8 * e * e + 12 * e)
         continue;
       ++pairs;
       for (int t = 1;
@@ -128,5 +128,5 @@ int main() {
             << "\nfinite survivors "
             << finite_survivors << "\nlarge-depth survivors " << ray_survivors
             << "\n";
-  return pairs != 31 || finite_survivors || ray_survivors;
+  return pairs != 22 || finite_survivors || ray_survivors;
 }

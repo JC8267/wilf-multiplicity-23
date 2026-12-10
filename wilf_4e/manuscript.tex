@@ -17,7 +17,7 @@
 
 \title{Wilf's conjecture for \(m\le4e\)\\and a quadratic bound on counterexamples}
 \author{Jason Collier}
-\date{10 December 2026}
+\date{10 December 2026\\Version 2}
 \hypersetup{pdftitle={Wilf's conjecture for m <= 4e and a quadratic bound on counterexamples},
   pdfauthor={Jason Collier}}
 
@@ -27,11 +27,11 @@
 \begin{abstract}
 Let \(m\) and \(e\) denote the multiplicity and embedding dimension
 of a numerical semigroup. We prove that every counterexample to
-Wilf's conjecture satisfies \(25m>8e^2+5e\). The proof counts the
+Wilf's conjecture satisfies \(25m>8e^2+12e\). The proof counts the
 nontrivial splits of canonical Ap\'ery words and bounds the resulting
 graph by a half-integral vertex cover. In the range \(m\le4e\), the
 quadratic inequality reduces the cases beyond multiplicity \(24\) to
-\(31\) dimension pairs. Two independent implementations exclude them
+\(22\) pairs \((m,e)\). Two independent implementations exclude them
 by exact checks of conductor residues and parent levels. This proves
 Wilf's conjecture for \(m\le4e\) at every conductor.
 \end{abstract}
@@ -46,7 +46,12 @@ asserts that \(W=en-c\ge0\) for every \(S\) \cite{Wilf}. The semigroup
 
 Eliahou proved Wilf's conjecture for \(c\le3m\) \cite{Macaulay}
 and for \(m\le3e\) \cite{Graph}. He also proved it for \(m\le4e\)
-under the hypothesis \(m\mid c\) \cite{Divsets}. Recent criteria of
+under the hypothesis \(m\mid c\) \cite{Divsets}. Spirito
+\cite[Theorem 5.2]{Spirito} proved a quadratic multiplicity criterion
+with leading coefficient \(8/25\) for sufficiently large embedding
+dimension when the second-smallest generator exceeds \((c+m)/3\).
+The quadratic bound below applies at every conductor and embedding
+dimension. Recent criteria of
 Chatterjee, Mandal and Mohan use initial Ap\'ery quotients or
 conditions on the generators \cite{CMM}. Here the edges of a graph
 encode splits of canonical Ap\'ery words. Counting those splits
@@ -54,7 +59,7 @@ bounds the number of incidences in the downset of words, and the
 number of elements below the conductor bounds the cover weight.
 
 \begin{theorem}[Quadratic bound]\label{thm:quadratic}
-If \(S\) violates Wilf's conjecture, then \(25m>8e^2+5e\).
+If \(S\) violates Wilf's conjecture, then \(25m>8e^2+12e\).
 \end{theorem}
 
 \begin{theorem}[Computer-assisted]\label{thm:four}
@@ -63,7 +68,7 @@ Every numerical semigroup with \(m\le4e\) satisfies Wilf's conjecture.
 
 Theorem~\ref{thm:quadratic} uses no enumeration and applies at
 every ratio \(m/e\). In particular, for any fixed \(R\), a
-counterexample with \(m/e\le R\) must have \(e<(25R-5)/8\).
+counterexample with \(m/e\le R\) must have \(e<(25R-12)/8\).
 Theorem~\ref{thm:four} uses the preprint
 verification through multiplicity \(24\) \cite{Collier24} and the
 finite check described below. The check starts with unrestricted
@@ -218,8 +223,6 @@ gives \eqref{eq:permitted}.
 \section{The quadratic restriction}
 
 \begin{proof}[Proof of Theorem~\ref{thm:quadratic}]
-It suffices to show \(e<25u/8+5/2\), since \(u=m/e-1\).
-
 First suppose \(t<3u\). If \(q=4\), every edge meets a vertex of
 level at least two. Let \(a>0\) count these vertices. The levels
 sum to at least \(t+a\), giving \(t+a\le n-q<4u\).
@@ -234,6 +237,10 @@ For \(t<5u/2\) use \(A\le t(t+1)/2\). For \(t\ge5u/2\)
 use \(A<(5u-t)(t+1)/2\), whose right hand side decreases on
 that range. Evaluating both at \(t=5u/2\) gives
 \(A<25u^2/8+5u/4\). Hence \(e<25u/8+5/4\) again.
+Since \(u=m/e-1\), both depth cases give
+\begin{equation}\label{eq:small-t}
+25m>8e^2+15e \qquad (t<3u).
+\end{equation}
 
 Now suppose \(t\ge3u\), when \eqref{eq:coverweight} gives \(v<u\).
 Substitute \(b=2(v-a)\) in \eqref{eq:permitted}. The resulting
@@ -251,17 +258,27 @@ Combining Lemmas~\ref{lem:splits} and \ref{lem:boundary} gives
 \[
 (d-u)T<2d-\frac{m+1}{2}+3eu-\frac{u(u+1)}2.
 \]
-If \(d\le u\), then \(e\le u+1\) suffices. Otherwise \(d-u>0\),
-so substitute \(T>e+(u+1)/2\) and use \(d=e-1,\ m=e(u+1)\).
-This yields \(2e^2<6eu+4e+u-4\). Since \(e>u+1\), it follows
-that \(e<3u+5/2<25u/8+5/2\).
+If \(d>u\), substitute \(T>e+(u+1)/2\) and use
+\(d=e-1,\ m=e(u+1)\) to get \(2e^2<(6e+1)u+4e-4\).
+This last inequality also holds when \(d\le u\), since \(u\ge e-1\)
+and its right-hand side is at least \(6e^2-e-5>2e^2\) for \(e\ge2\).
+Substituting \(u=m/e-1\) gives
+\begin{equation}\label{eq:large-t}
+(6e+1)m>2e^3+2e^2+5e \qquad (t\ge3u).
+\end{equation}
+The bound \eqref{eq:small-t} implies the theorem directly.
+For \eqref{eq:large-t}, the comparison is
+\[
+25(2e^3+2e^2+5e)-(6e+1)(8e^2+12e)
+=e\bigl(2(e-15/2)^2+1/2\bigr)>0.
+\]
 \end{proof}
 
 \section{Conductor residues in the four-times range}
 
 Suppose in addition that \(m\le4e\).
-Theorem~\ref{thm:quadratic} gives \(8e^2+5e<25m\le100e\), so
-\(e\le11\) and \(m\le44\). We next derive conditions that retain
+Theorem~\ref{thm:quadratic} gives \(8e^2+12e<25m\le100e\), so
+\(e\le10\) and \(m\le40\). We next derive conditions that retain
 the complete dependence on \(\rho=qm-c\).
 
 \begin{lemma}[Support bound]\label{lem:support}
@@ -364,9 +381,9 @@ degree at least two is a unit word.
 
 The verification through multiplicity \(24\) \cite{Collier24},
 the theorem for \(m\le3e\) \cite{Graph}, and
-Theorem~\ref{thm:quadratic} leave the \(31\) pairs of
+Theorem~\ref{thm:quadratic} leave the \(22\) pairs of
 Table~\ref{tab:pairs}. Both programs generate them by testing
-\(25\le m\le44,\ 3e<m\le4e,\ 25m>8e^2+5e\).
+\(25\le m\le40,\ 3e<m\le4e,\ 25m>8e^2+12e\).
 
 \begin{table}[htbp]
 \centering
@@ -376,11 +393,10 @@ Table~\ref{tab:pairs}. Both programs generate them by testing
 \midrule
 7 & \(25\)--\(28\) & 4\\
 8 & \(25\)--\(32\) & 8\\
-9 & \(28\)--\(36\) & 9\\
-10 & \(35\)--\(40\) & 6\\
-11 & \(41\)--\(44\) & 4\\
+9 & \(31\)--\(36\) & 6\\
+10 & \(37\)--\(40\) & 4\\
 \midrule
- & Total & 31\\
+ & Total & 22\\
 \bottomrule
 \end{tabular}
 \caption{Pairs to check beyond multiplicity \(24\).}
@@ -453,7 +469,7 @@ When \(J_{\rm s}+J_{\rm w}=H\), it applies the two restrictions
 for equality using the allowed graph, in which all vertices with
 \(2\ell_i\ge q-1\) form a clique with loops.
 It tests \eqref{eq:finalcheck} at each remaining residue.
-All \(6{,}801{,}549\) level lists are excluded.
+All \(5{,}113{,}247\) level lists are excluded.
 
 For \(q\ge15\), it independently enumerates the cover graphs
 and tests \eqref{eq:precheck}. The differences between the
@@ -505,6 +521,12 @@ S. Eliahou, A graph-theoretic approach to Wilf's conjecture,
 S. Eliahou, Divsets, numerical semigroups and Wilf's conjecture,
 \emph{Comm. Algebra} \textbf{53} (2025), 2025--2048.
 \href{https://doi.org/10.1080/00927872.2024.2428807}{doi:10.1080/00927872.2024.2428807}.
+
+\bibitem{Spirito}
+D. Spirito, Wilf's conjecture for numerical semigroups with large
+second generator, \emph{J. Algebra Appl.} \textbf{20} (2021),
+no.~11, 2150197.
+\href{https://doi.org/10.1142/S0219498821501978}{doi:10.1142/S0219498821501978}.
 
 \bibitem{CMM}
 T. Chatterjee, S. Mandal, and Mohan, Wilf's conjecture revisited:

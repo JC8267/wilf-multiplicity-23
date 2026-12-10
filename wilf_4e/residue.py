@@ -101,9 +101,9 @@ def test_depth(m, e, rho, t, q, counts):
 
 def main():
     counts = Counter()
-    for m in range(25, 45):
+    for m in range(25, 41):
         for e in range((m + 3) // 4, (m - 1) // 3 + 1):
-            if 25 * m <= 8 * e * e + 5 * e:
+            if 25 * m <= 8 * e * e + 12 * e:
                 continue
             counts["dimension_pairs"] += 1
             pending = set()
@@ -114,7 +114,7 @@ def main():
             for rho, t, q in sorted(pending):
                 counts["max_depth"] = max(q, counts["max_depth"])
                 test_depth(m, e, rho, t, q, counts)
-    assert counts["dimension_pairs"] == 31
+    assert counts["dimension_pairs"] == 22
     print(json.dumps(counts, indent=2))
 
 
