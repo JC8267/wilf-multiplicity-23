@@ -1,33 +1,36 @@
-# Wilf up to multiplicity 23: arXiv preprint and computational supplement
+# Wilf's conjecture up to multiplicity 24
 
-Public repository: https://github.com/JC8267/wilf-multiplicity-23
+Jason Collier, 10 December 2026. The paper proves Wilf's conjecture for
+every numerical semigroup of multiplicity at most 24, with no bound on
+genus or conductor. This revision extends the
+[multiplicity-23 preprint](https://zenodo.org/records/23252921).
 
 - [Paper PDF](manuscript.pdf) and [LaTeX source](manuscript.tex)
-- [arXiv source archive](wilf_m23_arxiv_source.zip)
-- [Submission metadata](ARXIV_SUBMISSION.md)
+- [Source and computational evidence](wilf_m24_source_and_evidence.zip)
+- [Zenodo upload metadata](ZENODO_RELEASE.md)
+- [Multiplicity-24 run and replay instructions](m24/README.md)
 
-The manuscript is by Jason Collier, dated 5 October 2026. It discloses both
-the computer-assisted proof and the AI assistance used during preparation.
-Its proof uses the path certificate and the shape inequality
-`W >= PC >= R0 - D`, with a direct certificate for the sole required exception
-at `(d,m)=(3,21)`. It does not depend on the residue-charge lemma (139), the
-H-branch, the proposed anticode conjecture, or an unrestricted `e=4` claim.
+The proof uses the path certificate and the shape inequality
+`W >= PC >= R0 - D`. The four new rows at multiplicity 24 cover embedding
+dimensions 4 through 7 and all have positive minimum `R0 - D`. The sole
+exception to the shape inequality in the full census remains at
+`(d,m)=(3,21)`; the paper certifies it directly.
 
-The paper is based on corrected Sections 87--92 of `WILF_GLOBAL_ATTACK.md`.
-Original research files were not edited.
+Run both bounded verifiers from the repository or the extracted release
+archive with Python 3.10 or newer and GCC available:
 
-In the local package, `manuscript.tex` and `manuscript.pdf` are alongside this
-file. In the arXiv source archive, the TeX source is at the archive root and
-the computational supplement is in `anc/`; the compiled PDF is excluded.
-Download and extract the complete arXiv source archive to preserve the
-supplement's directory structure. Run the commands below from its directory.
+```sh
+python3 verify.py --smoke
+python3 m24/verify.py
+```
 
-## What is included
+The second command replays the C and Python rows at multiplicity 24 for
+`d=3,4`, checks both sets of archived results for `d=5,6` and verifies
+coverage of all 67 archived C shards. The commands below describe the
+original multiplicity-20-through-23 computations.
 
-- `manuscript.tex`: self-contained analytical reduction, enumeration coverage
-  arguments, the 14-row table, the explicit exceptional shape, and references.
-- `manuscript.pdf`: the manuscript compiled with Tectonic 0.17.0 (8 pages, no
-  TeX warnings).
+## Multiplicities 20 through 23
+
 - `verify.py`: standard-library checks of frozen evidence, the full-rerun
   outputs, the exceptional tile, genuine semigroup identities, and optional
   fresh small enumerations.
@@ -49,7 +52,7 @@ supplement's directory structure. Run the commands below from its directory.
 - `data/`: unmodified archived summaries and relevant completion logs.
 - `manifest.json`: SHA-256 hashes and source mappings recorded during preparation.
 - `verification_results.json`: results of the most recent local verifier run.
-- `AUDIT.md`: proof review, enumeration review, checks performed, and open work.
+- `AUDIT.md`: analytical and computational review of the original release.
 
 ## Run the bounded checks
 
@@ -128,22 +131,13 @@ must be checked at every maximal target, as `verify.py` does for the archived
 representative. Do not infer positivity of `R0-D` from the older `min_margin`
 field: that field is `R0-min(H,D)`.
 
-## Manuscript status
+## Build the paper
 
-`manuscript.pdf` was compiled with Tectonic 0.17.0, which downloads the TeX
-packages it needs on first use:
-
-```powershell
+```sh
 tectonic manuscript.tex
 ```
 
-The final source was rebuilt in place with the existing Tectonic executable.
-The TeX log has no warnings, undefined references or over/underfull boxes.
-Tectonic printed a Fontconfig configuration message; the PDF was produced
-successfully and its pages were inspected. The built-in editor compiler still
-fails with `Unable to find standard directories for platform`.
-
-`ARXIV_SUBMISSION.md` in the local package contains upload metadata and the
-archive description; it is excluded from the arXiv archive. The submission
-license must be selected by the author during upload. No external referee
-review has been obtained. The arXiv submission has not yet been completed.
+The manuscript was built with Tectonic 0.17.0. The
+[original arXiv source bundle](wilf_m23_arxiv_source.zip) and
+[submission notes](ARXIV_SUBMISSION.md) are retained as historical files
+for the multiplicity-23 version.

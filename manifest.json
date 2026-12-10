@@ -1,18 +1,18 @@
 {
-  "snapshot_date": "2026-10-07",
-  "scope": "Public GitHub repository snapshot; production source/run evidence and the 2026-10-05 arXiv source archive are unchanged.",
+  "snapshot_date": "2026-12-10",
+  "scope": "Multiplicity-24 release with archived multiplicity-20-through-23 proof evidence and the October 2026 submission archive.",
   "notes_source": "WILF_GLOBAL_ATTACK.md",
   "notes_sha256": "81bd03d0c8395b3d178e33b6fb1a34c8938196261aa974aea77c075b078f26f5",
   "files": [
     {
       "path": "manuscript.tex",
-      "sha256": "69643db637abe3071a0cd41cb0c23a616bf1ff2b847355a4ee2bad7524755f46",
-      "changes": "Final arXiv preparation: Jason Collier author details; removed draft placeholders; explicit ancillary-file availability, Python exit-code limitation and computer/AI assistance disclosure."
+      "sha256": "d347adffce137d4b998980543b47be315c063a06e8ea6647508d27bb7b7068cb",
+      "changes": "Updated theorem, case split, census and reproducibility section for m=24."
     },
     {
       "path": "README.md",
-      "sha256": "23e2e61479d45845a8ed37d2b358185a527f5f4b1773492556ad2e19ced1af3a",
-      "changes": "Final arXiv package layout, author/disclosure, original runner path limitation, and compilation/submission status. Repository copy: updated distribution links/status on 2026-10-07."
+      "sha256": "172e6c08e984de3c72aa61610f15dffe45a60f267d8524efdb0fa0771ab68c05",
+      "changes": "Release overview and bounded checks for m<=24."
     },
     {
       "path": "AUDIT.md",
@@ -110,8 +110,8 @@
     },
     {
       "path": "manuscript.pdf",
-      "sha256": "6de966177d0ec200e318b238c047a48fee88046787cbf4a1895ecd608dcf2ffd",
-      "changes": "Rebuilt in place from the final manuscript.tex with Tectonic 0.17.0, exit code zero; eight pages inspected; no TeX warnings or undefined references."
+      "sha256": "fa8a566a50fb15d1a43ea6d43e0266ed0fa53107ee670f421c17d30a28ae8582",
+      "changes": "Rebuilt the multiplicity-24 manuscript with Tectonic 0.17.0."
     },
     {
       "path": "shape_first_d3.py",
@@ -563,6 +563,386 @@
       "path": "wilf_m23_arxiv_source.sha256",
       "sha256": "f5f5314d6cc95999873395741b91e54eda823c24186b360d3c83cbaf49cc6b15",
       "changes": "Verified arXiv upload archive/checksum copied without modification."
+    },
+    {
+      "path": "ZENODO_RELEASE.md",
+      "sha256": "2ecfe4e3633271b04a9e335254a612f1653ca56eefe686cc6c4cbf9548b45ae3",
+      "changes": "Metadata and upload file list for version 2."
+    },
+    {
+      "path": "m24/README.md",
+      "sha256": "d71e8ae1ea481b95921918cb8a0463472d3f5e054ff1c707b5f62e05eaa3e9d4",
+      "changes": "Multiplicity-24 production and reproduction notes."
+    },
+    {
+      "path": "m24/census_shard.py",
+      "sha256": "b3a580cca216bbf084be4b03b74c3c7ae650ab93ba7259612be73fbb63a0041e",
+      "changes": "Original Python shard census with a local companion import path."
+    },
+    {
+      "path": "m24/indep_shard.c",
+      "sha256": "cbdd30c1c5741acfe639bc9c8cbf6e9b26980df60d47783e3a1bfd959d636fbb",
+      "changes": "Original multiplicity-24 C sharded production source."
+    },
+    {
+      "path": "m24/verify.py",
+      "sha256": "814936b0201522eb56a26b4df7239cadd58d0f30f10720662e4488b00386249f",
+      "changes": "Check all archived shard totals and replay the smaller rows."
+    },
+    {
+      "path": "m24/logs/d3_m24.log",
+      "sha256": "e819509af7bb3963e7b197a4f2eefee34aa50ce819a044a559cabab1bd1bbe13",
+      "changes": "Original multiplicity-24 shard completion record."
+    },
+    {
+      "path": "m24/logs/d4_m24.log",
+      "sha256": "f799169ea0c89cc72da5097e99eef8cd2bb96141d77e2033c0e50227598c1719",
+      "changes": "Original multiplicity-24 shard completion record."
+    },
+    {
+      "path": "m24/logs/d5_m24.log",
+      "sha256": "105c2c63e3e2444c90a5b8a954e724987662fff0118d669423819ab649596f59",
+      "changes": "Original multiplicity-24 shard completion record."
+    },
+    {
+      "path": "m24/logs/d6_m24_s0of64.log",
+      "sha256": "bd08404b149ea7920d7c397ec7d8ebbf2fd1c3c7e28165924634902ffcafa6cd",
+      "changes": "Original multiplicity-24 shard completion record."
+    },
+    {
+      "path": "m24/logs/d6_m24_s10of64.log",
+      "sha256": "1a22c0113ee0d525cc8d162fd3706b46627ddd5c2bf476a360379c4656cec236",
+      "changes": "Original multiplicity-24 shard completion record."
+    },
+    {
+      "path": "m24/logs/d6_m24_s11of64.log",
+      "sha256": "0879437d30997bde4e51ce4e1c6e8e80afc151253d797da6cbed578cb8b1ca61",
+      "changes": "Original multiplicity-24 shard completion record."
+    },
+    {
+      "path": "m24/logs/d6_m24_s12of64.log",
+      "sha256": "6b0c6658ddce86beb4e3ac131f63da042149e477210d0864d3c79f42455bdc90",
+      "changes": "Original multiplicity-24 shard completion record."
+    },
+    {
+      "path": "m24/logs/d6_m24_s13of64.log",
+      "sha256": "438ebd1b67c543d51f0df6a7025fb0cf23ec463003913f286efbbfdc90e4bf05",
+      "changes": "Original multiplicity-24 shard completion record."
+    },
+    {
+      "path": "m24/logs/d6_m24_s14of64.log",
+      "sha256": "4b80811c8254c59ab23c39c2c9a05cbd657e7b9e15b2d6a77195b39172f5ca9d",
+      "changes": "Original multiplicity-24 shard completion record."
+    },
+    {
+      "path": "m24/logs/d6_m24_s15of64.log",
+      "sha256": "6d27dc12793d0d7b21afdf68627e67d87b4b1840a4d4ea9303109742fa2e4546",
+      "changes": "Original multiplicity-24 shard completion record."
+    },
+    {
+      "path": "m24/logs/d6_m24_s16of64.log",
+      "sha256": "f8c433614fcf8249b371905a86a805ef7656f66d39f946b53157f9f4b10b722c",
+      "changes": "Original multiplicity-24 shard completion record."
+    },
+    {
+      "path": "m24/logs/d6_m24_s17of64.log",
+      "sha256": "fc307896acdd3be12a4749ebd7c9182c92c8442214484efa7fb6de86e23d4953",
+      "changes": "Original multiplicity-24 shard completion record."
+    },
+    {
+      "path": "m24/logs/d6_m24_s18of64.log",
+      "sha256": "333cfe512720ed2b4d4e88c9dfc95a2f0517cf6944279fe5b75dbfe2e68d5426",
+      "changes": "Original multiplicity-24 shard completion record."
+    },
+    {
+      "path": "m24/logs/d6_m24_s19of64.log",
+      "sha256": "a6bbeec4c05d02bd4c72804338dffa272cbd461bc456d760fca10f20d43c114d",
+      "changes": "Original multiplicity-24 shard completion record."
+    },
+    {
+      "path": "m24/logs/d6_m24_s1of64.log",
+      "sha256": "cb5f0f21e4097207fffe472b6ca6d49a6ba2c8e6b326573f69688bfbdfe6e692",
+      "changes": "Original multiplicity-24 shard completion record."
+    },
+    {
+      "path": "m24/logs/d6_m24_s20of64.log",
+      "sha256": "5cb7feba76fb7c3e4b94ad4c2bb3d8ea654b84a9dacf0ae99d4af1fae5f0d8bd",
+      "changes": "Original multiplicity-24 shard completion record."
+    },
+    {
+      "path": "m24/logs/d6_m24_s21of64.log",
+      "sha256": "275f042cc3f0c1974737c6109e00192ffea31cd7f9563f6478c18e6e5f317f24",
+      "changes": "Original multiplicity-24 shard completion record."
+    },
+    {
+      "path": "m24/logs/d6_m24_s22of64.log",
+      "sha256": "65a223dca7004bd8c40c15f5d145658a358450654b3fbe926c70fda1ad2ab9e2",
+      "changes": "Original multiplicity-24 shard completion record."
+    },
+    {
+      "path": "m24/logs/d6_m24_s23of64.log",
+      "sha256": "dc0a9b11cbeaefbbced8b55b7e2913cbac42ca21bc9661534627cf6c499c497e",
+      "changes": "Original multiplicity-24 shard completion record."
+    },
+    {
+      "path": "m24/logs/d6_m24_s24of64.log",
+      "sha256": "90973ad7b5f1eff2b6ada8affae45b7dd4a7294cc2ee6e16da86ef20a6e10697",
+      "changes": "Original multiplicity-24 shard completion record."
+    },
+    {
+      "path": "m24/logs/d6_m24_s25of64.log",
+      "sha256": "6bde847a72975da44acaee87b83ff6ea9a3370b63d652198c116b268c87fbb49",
+      "changes": "Original multiplicity-24 shard completion record."
+    },
+    {
+      "path": "m24/logs/d6_m24_s26of64.log",
+      "sha256": "c7c696148959b2c453fb5d2b167a0e62fa3cbd62a2b39e563060c6948953814d",
+      "changes": "Original multiplicity-24 shard completion record."
+    },
+    {
+      "path": "m24/logs/d6_m24_s27of64.log",
+      "sha256": "068c3aa73275df2525c429c713f5ca1e281217c6d7b39beacd8f9070b0231180",
+      "changes": "Original multiplicity-24 shard completion record."
+    },
+    {
+      "path": "m24/logs/d6_m24_s28of64.log",
+      "sha256": "306a13d88c66949e11c28f71720a9bbf58ceebffe3f43987e90592ecdf34b7cf",
+      "changes": "Original multiplicity-24 shard completion record."
+    },
+    {
+      "path": "m24/logs/d6_m24_s29of64.log",
+      "sha256": "4d3101259e755021be8c8ec545ee3dbe744d6a5049a22806ae59b40f8f59138a",
+      "changes": "Original multiplicity-24 shard completion record."
+    },
+    {
+      "path": "m24/logs/d6_m24_s2of64.log",
+      "sha256": "6703ea9426893f1c8ab826ad4f2ce07cdd959b5a5b085590c1d14953a1fa23bf",
+      "changes": "Original multiplicity-24 shard completion record."
+    },
+    {
+      "path": "m24/logs/d6_m24_s30of64.log",
+      "sha256": "1673f4622dbd19a506824770be259a4cb42968912f9f006ed772a0c945b4cc9a",
+      "changes": "Original multiplicity-24 shard completion record."
+    },
+    {
+      "path": "m24/logs/d6_m24_s31of64.log",
+      "sha256": "b7ed53c86a6c152deab041e8261683bdae28bba6ace650a1c226d4009fecbfee",
+      "changes": "Original multiplicity-24 shard completion record."
+    },
+    {
+      "path": "m24/logs/d6_m24_s32of64.log",
+      "sha256": "a7c0601429fcabcd16f05eaaa77ac4b9dd7697245f207ea47080cb07805580a2",
+      "changes": "Original multiplicity-24 shard completion record."
+    },
+    {
+      "path": "m24/logs/d6_m24_s33of64.log",
+      "sha256": "557bbb7b014bedb50f1ed75cbec542ee7ec4e8d298265de10c3b0a122d6fd60d",
+      "changes": "Original multiplicity-24 shard completion record."
+    },
+    {
+      "path": "m24/logs/d6_m24_s34of64.log",
+      "sha256": "b0437623f6a22b72124a9d31367ebbbda0534bd95432e3db4958a9f951fae602",
+      "changes": "Original multiplicity-24 shard completion record."
+    },
+    {
+      "path": "m24/logs/d6_m24_s35of64.log",
+      "sha256": "7064425701e556a65504c6ebfd07edfca47fc7bf4431df25c740d17911af1b96",
+      "changes": "Original multiplicity-24 shard completion record."
+    },
+    {
+      "path": "m24/logs/d6_m24_s36of64.log",
+      "sha256": "3cb3810398f8d08e1121a9da4e5353c13ea7117bc487df4d617e9e38cc293745",
+      "changes": "Original multiplicity-24 shard completion record."
+    },
+    {
+      "path": "m24/logs/d6_m24_s37of64.log",
+      "sha256": "be10da124eba7f037b4d74973c1a66209a17cbe940c557e6cf4cbaad3b7aff39",
+      "changes": "Original multiplicity-24 shard completion record."
+    },
+    {
+      "path": "m24/logs/d6_m24_s38of64.log",
+      "sha256": "363a58045922b43b8a26804f79732fa5c133f72e437694e9526023bd5c07a36a",
+      "changes": "Original multiplicity-24 shard completion record."
+    },
+    {
+      "path": "m24/logs/d6_m24_s39of64.log",
+      "sha256": "c40cbfa3fb02292ec921a334065efc411c459e200fe856229b566f01970300ce",
+      "changes": "Original multiplicity-24 shard completion record."
+    },
+    {
+      "path": "m24/logs/d6_m24_s3of64.log",
+      "sha256": "64cb34808c42b71cbdf58f7ef71545e5e425dafc75a42c1e095a685d20fa3fd2",
+      "changes": "Original multiplicity-24 shard completion record."
+    },
+    {
+      "path": "m24/logs/d6_m24_s40of64.log",
+      "sha256": "54dfbd9b1cacc738ab5da09bbf37a2bc9771a58242d6027c1d6c6357d42e3b66",
+      "changes": "Original multiplicity-24 shard completion record."
+    },
+    {
+      "path": "m24/logs/d6_m24_s41of64.log",
+      "sha256": "b3cf90a4145820bd385b2357fd8663817ef753b6d77d6c66a1abceb02c616301",
+      "changes": "Original multiplicity-24 shard completion record."
+    },
+    {
+      "path": "m24/logs/d6_m24_s42of64.log",
+      "sha256": "7804509752d0a1b20327d9e74a9fe463c3f56aad83ad9272c576c53be6e66dfc",
+      "changes": "Original multiplicity-24 shard completion record."
+    },
+    {
+      "path": "m24/logs/d6_m24_s43of64.log",
+      "sha256": "83a6660568b5ece921d199bc354e5b5b9bcf5306ac111d3037fdba71c4b3946f",
+      "changes": "Original multiplicity-24 shard completion record."
+    },
+    {
+      "path": "m24/logs/d6_m24_s44of64.log",
+      "sha256": "14ad84cd16275527cae4cf09fc4e65d59685781b6cfbbf0f250b36b151a2fc39",
+      "changes": "Original multiplicity-24 shard completion record."
+    },
+    {
+      "path": "m24/logs/d6_m24_s45of64.log",
+      "sha256": "7422918550a7d21ce8b7fb46164f243e475913c86b23bb30f335b4012eab8e6e",
+      "changes": "Original multiplicity-24 shard completion record."
+    },
+    {
+      "path": "m24/logs/d6_m24_s46of64.log",
+      "sha256": "540dfb85c0a6bb03621363b9bcd08a52be9b9e0697790f6563ff9972864213c2",
+      "changes": "Original multiplicity-24 shard completion record."
+    },
+    {
+      "path": "m24/logs/d6_m24_s47of64.log",
+      "sha256": "d5facb926c73f4f8e5692dadddf3c671ec33e3b0829fc98b10929ebeb439fd72",
+      "changes": "Original multiplicity-24 shard completion record."
+    },
+    {
+      "path": "m24/logs/d6_m24_s48of64.log",
+      "sha256": "02bc1fa4db6e8167e9657b77392ebb50965a8a56b18496b25f600b4fbf7dd278",
+      "changes": "Original multiplicity-24 shard completion record."
+    },
+    {
+      "path": "m24/logs/d6_m24_s49of64.log",
+      "sha256": "8b7ed3b1eca14861bf6eeae796ca52fbc31768dae9e5056a7e16c702de187697",
+      "changes": "Original multiplicity-24 shard completion record."
+    },
+    {
+      "path": "m24/logs/d6_m24_s4of64.log",
+      "sha256": "748ac78d54332ab10293040f7ae188c5ad29167d0187c5399f1607ad8cf89f87",
+      "changes": "Original multiplicity-24 shard completion record."
+    },
+    {
+      "path": "m24/logs/d6_m24_s50of64.log",
+      "sha256": "3d206446b446c69a8c72f4f9fa9117e1d806471ad9208c439c66eb457a0053a7",
+      "changes": "Original multiplicity-24 shard completion record."
+    },
+    {
+      "path": "m24/logs/d6_m24_s51of64.log",
+      "sha256": "88b901de950d292f7d896087f7cd5a4115f255cfb4e08fbd626e0552461ddc6d",
+      "changes": "Original multiplicity-24 shard completion record."
+    },
+    {
+      "path": "m24/logs/d6_m24_s52of64.log",
+      "sha256": "0b787c73eee9d81ea766bf6574f46a0af56d88f895096611f6476c33806956d8",
+      "changes": "Original multiplicity-24 shard completion record."
+    },
+    {
+      "path": "m24/logs/d6_m24_s53of64.log",
+      "sha256": "02a1de89059f8618e33449f4b497ed01e454549b113a54ed6964033478d338de",
+      "changes": "Original multiplicity-24 shard completion record."
+    },
+    {
+      "path": "m24/logs/d6_m24_s54of64.log",
+      "sha256": "32346d7f83d133ba1ae042fa5b3da29b96ae29a27e282cd838ab62059675170b",
+      "changes": "Original multiplicity-24 shard completion record."
+    },
+    {
+      "path": "m24/logs/d6_m24_s55of64.log",
+      "sha256": "17a8840c1a3f91c8906326313652efb91f86e7e2807a369267b7bd6ebaeac5ed",
+      "changes": "Original multiplicity-24 shard completion record."
+    },
+    {
+      "path": "m24/logs/d6_m24_s56of64.log",
+      "sha256": "68bca0a059675a276c15c30eac728231f7a46abf89c0438ea6a9a2a25f0257ff",
+      "changes": "Original multiplicity-24 shard completion record."
+    },
+    {
+      "path": "m24/logs/d6_m24_s57of64.log",
+      "sha256": "69ae67d9809723246d1acae8642de2d409dda9f3d82f9cb28d5a37c6016b0d39",
+      "changes": "Original multiplicity-24 shard completion record."
+    },
+    {
+      "path": "m24/logs/d6_m24_s58of64.log",
+      "sha256": "c19846f1de0c1f9d01b2df2642d8c59a2449604d520985a5a84f5bb08c9ca51c",
+      "changes": "Original multiplicity-24 shard completion record."
+    },
+    {
+      "path": "m24/logs/d6_m24_s59of64.log",
+      "sha256": "3e5cd76be6300792a7b4887e93764e4d75ccd53ea86ff0760fe59ae9a23228b7",
+      "changes": "Original multiplicity-24 shard completion record."
+    },
+    {
+      "path": "m24/logs/d6_m24_s5of64.log",
+      "sha256": "aed20a2a4b374a26f254f55d1c857e07739df13a8cb6eb255766f5fa49208fbe",
+      "changes": "Original multiplicity-24 shard completion record."
+    },
+    {
+      "path": "m24/logs/d6_m24_s60of64.log",
+      "sha256": "534432ce4a0f70c33d513633de2060b240b6a8168048a9981d23158608bb5972",
+      "changes": "Original multiplicity-24 shard completion record."
+    },
+    {
+      "path": "m24/logs/d6_m24_s61of64.log",
+      "sha256": "714796e0886aaa97cc3736f7f7939b68a050d5fec6b3f61aeb98f728a166f960",
+      "changes": "Original multiplicity-24 shard completion record."
+    },
+    {
+      "path": "m24/logs/d6_m24_s62of64.log",
+      "sha256": "f2811df1ee6224e0a774f225c1eb3e15634c26868a58f63d71d30bc20ddac869",
+      "changes": "Original multiplicity-24 shard completion record."
+    },
+    {
+      "path": "m24/logs/d6_m24_s63of64.log",
+      "sha256": "a8aaac31844ec0d1568e635fafad08210ee6d5ade818a23a89962c7d651a36be",
+      "changes": "Original multiplicity-24 shard completion record."
+    },
+    {
+      "path": "m24/logs/d6_m24_s6of64.log",
+      "sha256": "643120c4f571cef3fb455973fbcc6a1ad8204a0988b7debda421b90c0d8b706a",
+      "changes": "Original multiplicity-24 shard completion record."
+    },
+    {
+      "path": "m24/logs/d6_m24_s7of64.log",
+      "sha256": "9eafa6f3eebe80035d1ac6e3ec4b7ace476891dc8fd63ae30771abee911db65a",
+      "changes": "Original multiplicity-24 shard completion record."
+    },
+    {
+      "path": "m24/logs/d6_m24_s8of64.log",
+      "sha256": "15ecd2bbf861211e1f4fa15892b1337cc4c7321c78e9d8ecb1a8834770e6a967",
+      "changes": "Original multiplicity-24 shard completion record."
+    },
+    {
+      "path": "m24/logs/d6_m24_s9of64.log",
+      "sha256": "5d948c7e4374e004b7d5140d6c6a6f52a56878330af81b9a041bd9d7b900bf9f",
+      "changes": "Original multiplicity-24 shard completion record."
+    },
+    {
+      "path": "m24/logs/py5_0.json",
+      "sha256": "2c5f30f6ea71525fb188329aab74eb3001c939ec0cf680fde37e94db846498dc",
+      "changes": "Original multiplicity-24 shard completion record."
+    },
+    {
+      "path": "m24/logs/py5_1.json",
+      "sha256": "dad07a4bb60f0b32c8fcf3d176d1b8d84c9f570d1bf6ea085822ac5e0350f30f",
+      "changes": "Original multiplicity-24 shard completion record."
+    },
+    {
+      "path": "m24/logs/py6_0.json",
+      "sha256": "02bebfc3b8ef2b0733763b096b3bc9beff1a1fa980d24400da5b62a8dd18068d",
+      "changes": "Original multiplicity-24 shard completion record."
+    },
+    {
+      "path": "m24/logs/py6_1.json",
+      "sha256": "2272526b12a1b2b3c16a8f99e079bd0e77459b0460e522ec9b22648a03b639c6",
+      "changes": "Original multiplicity-24 shard completion record."
     }
   ]
 }

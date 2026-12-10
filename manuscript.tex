@@ -22,9 +22,11 @@
 \newcommand{\ind}[1]{\mathbf{1}_{\{#1\}}}
 \newcommand{\pos}[1]{(#1)_{+}}
 
-\title{A path certificate for Wilf's conjecture\\and verification up to multiplicity 23}
+\title{A path certificate for Wilf's conjecture\\and verification up to multiplicity 24}
 \author{Jason Collier}
-\date{5 October 2026}
+\hypersetup{pdftitle={A path certificate for Wilf's conjecture and verification up to multiplicity 24},
+  pdfauthor={Jason Collier}}
+\date{10 December 2026}
 
 \begin{document}
 \maketitle
@@ -35,12 +37,12 @@ terms of a finite downset of Ap\'ery normal forms and the residues of its
 minimal generators. The bound is a weighted longest-path certificate
 and is uniform in the generator heights. A discrete summation identity
 and a carry estimate yield the shape criterion $W(S)\ge R_0(B)-D(B)$.
-Two independent exhaustive enumerations, each rerun in full,
-verify this criterion on every required cyclic tile of multiplicities
-$20$ through $23$, with one exception at multiplicity $21$. That exception
+Two independent exhaustive enumerations verify this criterion on
+every required cyclic tile of multiplicities $20$ through $24$,
+with one exception at multiplicity $21$. That exception
 is certified directly at all maximal targets in its unit orbit.
 Combining these calculations with established cases proves Wilf's
-conjecture for all numerical semigroups of multiplicity at most $23$,
+conjecture for all numerical semigroups of multiplicity at most $24$,
 without a bound on genus or conductor.
 \end{abstract}
 
@@ -72,20 +74,20 @@ construction is uniform in the integer heights of the generators, so a
 finite calculation addresses infinitely many semigroups.
 
 \begin{theorem}[Computer-assisted]\label{thm:main}
-Every numerical semigroup of multiplicity $m\le23$ satisfies Wilf's
+Every numerical semigroup of multiplicity $m\le24$ satisfies Wilf's
 conjecture.
 \end{theorem}
 
-For $20\le m\le23$, the only cases not supplied by $e\le3$ and
+For $20\le m\le24$, the only cases not supplied by $e\le3$ and
 $3e\ge m$ are
 \[
 \begin{array}{c|c}
 m&\text{embedding dimensions requiring computation}\\ \hline
 20,21&4,5,6\\
-22,23&4,5,6,7.
+22,23,24&4,5,6,7.
 \end{array}
 \]
-These are the fourteen rows of Table~\ref{tab:census}. No assertion for
+These are the eighteen rows of Table~\ref{tab:census}. No assertion for
 unrestricted multiplicity follows from this finite computation.
 
 \section{Ap\'ery normal forms and a summation identity}
@@ -369,10 +371,9 @@ This search shares no exact-cover enumeration code with the first one.
 
 Table~\ref{tab:census} contains exactly the cases needed beyond the
 established theorems. The weighted count is the sum of label-orbit
-weights, not the number of representatives actually visited. In fresh
-full runs, the two programs give identical weighted counts, minima of
-$R_0-D$ and exception counts on every row; the representative counts
-are from the first program, as the second does not report them.
+weights. In their full runs, the two programs give identical
+weighted counts, minima of $R_0-D$ and exception counts on every row.
+The exact-cover program supplies the representative counts.
 The representative count includes every tile at the chosen label
 vectors; it does not take a further quotient by their stabilizers.
 
@@ -397,11 +398,15 @@ $m$ & $d=e-1$ & Representatives & Weighted tiles & $\min(R_0-D)$ & Exceptions\\
 23&4&37,699&795,993&16&0\\
 23&5&670,311&14,746,842&18&0\\
 23&6&9,460,136&206,425,967&16&0\\
+24&3&2,870&20,624&1&0\\
+24&4&82,833&586,626&12&0\\
+24&5&1,700,204&12,842,952&17&0\\
+24&6&28,086,366&214,015,722&21&0\\
 \midrule
-\multicolumn{2}{l}{Total}&19,877,474&318,252,397&&1\\
+\multicolumn{2}{l}{Total}&49,749,747&545,718,321&&1\\
 \bottomrule
 \end{tabular}
-\caption{The fourteen required census rows. Exceptions count
+\caption{The eighteen required census rows. Exceptions count
 representatives with $R_0<D$.}\label{tab:census}
 \end{table}
 
@@ -443,7 +448,7 @@ certifies it.
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
 The semigroup $\N$ is immediate.
-The case $m\le19$ follows from \cite{BGOW,KS}. For $20\le m\le23$,
+The case $m\le19$ follows from \cite{BGOW,KS}. For $20\le m\le24$,
 apply the established results when $e\le3$ or $3e\ge m$.
 In every remaining case Lemma~\ref{lem:normal} gives a tile included in
 Table~\ref{tab:census}. Except for \eqref{eq:exception}, it satisfies
@@ -453,11 +458,10 @@ calculation certifies the exceptional orbit. This exhausts all cases.
 
 \section{Reproducibility and scope}
 
-The computational supplement, supplied as ancillary files with the
-arXiv source submission, contains the two production algorithms, the
-outputs of their full reruns, the earlier archived row summaries and
-terminal logs, a SHA-256 manifest, and \texttt{verify.py}. Its default
-checks recompute the extrema saved in $99$ archived records, compare
+The computational supplement contains the two production algorithms,
+their complete run summaries, and a SHA-256 manifest. For multiplicities
+$20$ through $23$, the default checks in \texttt{verify.py} recompute
+the extrema saved in $99$ archived records, compare
 the fourteen required rows of the archived and rerun outputs, check
 that both reruns report the same single exceptional tile, evaluate the
 $96$ exceptional certificates, and verify the endpoint and path
@@ -474,13 +478,25 @@ under Windows~11. The supplement records the commands, source hashes,
 run times and outputs. All fourteen C runs recorded exit code zero.
 Python exit codes were not captured; each run produced its final summary
 record, written after enumeration, and left standard error empty.
-These reruns, rather than the archived
-logs, are the evidence for Table~\ref{tab:census}. The archived outputs
-agree with them on every row, but some were produced by source
-revisions not retained in the supplement.
+These reruns supply the rows for $20\le m\le23$ in
+Table~\ref{tab:census}. The older archived outputs agree with all
+fourteen rows; some came from source revisions outside the supplement.
+
+For $m=24$, both programs partition their lists of label-orbit
+representatives by index modulo the shard count. The independent C
+program uses one shard each for $d=3,4,5$ and $64$ for $d=6$.
+The Python program uses one each for $d=3,4$ and two each for $d=5,6$.
+Each orbit is visited in exactly one shard of its program. The supplement
+includes the C completion logs for all $67$ shards and the Python
+completion records with $d=5,6$. Its \texttt{m24/verify.py} rebuilds the
+C program, checks its agreement with the unsharded version at $m=23$
+for $d=3,4$, and reruns both programs for $m=24$ at $d=3,4$.
+It also checks shard coverage and totals for the archived calculations.
+The supplement gives commands to repeat the full runs.
 
 Two further checks share no code with the production programs.
-\texttt{shape\_first\_d3.py} enumerates every downset of size $m$ in
+For the original multiplicity range, \texttt{shape\_first\_d3.py}
+enumerates every downset of size $m$ in
 $\N^3$ containing the units, counts its valid labellings directly, and
 reproduces the four rows with $d=3$, including the exception and its
 certificates. \texttt{genus\_sweep.py} checks

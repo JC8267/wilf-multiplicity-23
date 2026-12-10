@@ -1,0 +1,2 @@
+shard=0/1 d=3 m=24 tiles=20624 negative_margin=0 min_margin=12  R0<D(needs 139)=0 min(R0-D)=1  U<min(H,D)[reps]=0 min(U-min(H,D))=4  U<H[reps]=0 min(U-H)=4
+secs 0
